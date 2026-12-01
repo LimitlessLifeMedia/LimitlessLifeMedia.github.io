@@ -32,3 +32,61 @@ const DEADLINE=new Date('2026-12-08T00:00:00-06:00').getTime();
 function tick(){let n=Math.max(0,Math.floor((DEADLINE-Date.now())/1000));for(const [id,v] of Object.entries({d:Math.floor(n/86400),h:Math.floor(n%86400/3600),m:Math.floor(n%3600/60),s:n%60}))document.getElementById(id).textContent=String(v).padStart(2,'0');if(n===0)document.getElementById('deadline-text').textContent='The December 7, 11:59 PM Central deadline has passed. The 40% discount and bonuses are no longer available for new RSVPs.'}tick();setInterval(tick,1000);
 
 </script></body></html>
+<style>
+
+/* Mobile-first hero polish: no floated portrait squeezing or clipping copy */
+@media(max-width:600px){
+  .hero .host{
+    float:none!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:14px!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:18px 0 22px!important;
+    text-align:left!important;
+  }
+  .hero .host img{
+    display:block!important;
+    flex:0 0 88px!important;
+    width:88px!important;
+    height:88px!important;
+    max-width:88px!important;
+    object-fit:cover!important;
+    margin:0!important;
+    border-radius:12px!important;
+  }
+  .hero .host figcaption{
+    min-width:0!important;
+    flex:1 1 auto!important;
+    font-size:13px!important;
+    line-height:1.4!important;
+    overflow-wrap:anywhere!important;
+  }
+  .hero .host figcaption strong{font-size:17px!important}
+  .hero h1{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    clear:both!important;
+    font-size:clamp(34px,9.5vw,46px)!important;
+    line-height:1.06!important;
+    letter-spacing:-1.1px!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+    margin:12px 0 16px!important;
+  }
+  .hero .lead,.hero .bonus,.hero .facts,.hero>.wrap>*{
+    max-width:100%!important;
+    min-width:0!important;
+  }
+  .hero .lead{font-size:17px!important;line-height:1.5!important}
+  .hero .bonus{padding:17px!important}
+  .hero .facts{display:grid!important;grid-template-columns:1fr!important}
+  .hero .btn{width:100%!important;text-align:center!important;white-space:normal!important}
+  .wrap{padding-left:18px!important;padding-right:18px!important}
+}
+
+</style>
